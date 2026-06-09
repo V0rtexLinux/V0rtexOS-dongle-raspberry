@@ -1,0 +1,347 @@
+# V0rtexOS — Pacotes ESSENCIAIS da ISO
+# Kernel: linux-hardened | Repos: Arch oficial + BlackArch
+# Ferramentas ofensivas: instaladas via install-tools.sh (pós-boot)
+
+# ══════════════════════════════════════════════════════════
+# KERNEL HARDENED
+# ══════════════════════════════════════════════════════════
+linux-hardened
+linux-hardened-headers
+linux-firmware
+linux-firmware-whence
+mkinitcpio
+mkinitcpio-archiso
+squashfs-tools
+dracut
+
+# ══════════════════════════════════════════════════════════
+# BASE DO SISTEMA
+# ══════════════════════════════════════════════════════════
+base
+base-devel
+archlinux-keyring
+bash
+bash-completion
+bzip2
+coreutils
+diffutils
+file
+findutils
+gawk
+gcc-libs
+gettext
+glibc
+grep
+gzip
+iproute2
+iputils
+kbd
+keyutils
+less
+licenses
+pciutils
+procps-ng
+psmisc
+sed
+shadow
+systemd
+systemd-sysvcompat
+tar
+texinfo
+usbutils
+util-linux
+which
+xz
+
+# ══════════════════════════════════════════════════════════
+# BOOT
+# ══════════════════════════════════════════════════════════
+grub
+efibootmgr
+efitools
+os-prober
+syslinux
+plymouth
+memtest86+
+
+# ══════════════════════════════════════════════════════════
+# CRIPTOGRAFIA / DISCO
+# ══════════════════════════════════════════════════════════
+cryptsetup
+lvm2
+device-mapper
+dosfstools
+e2fsprogs
+exfatprogs
+btrfs-progs
+f2fs-tools
+ntfs-3g
+parted
+gptfdisk
+hdparm
+sdparm
+nvme-cli
+
+# ══════════════════════════════════════════════════════════
+# REDE — CORE
+# ══════════════════════════════════════════════════════════
+networkmanager
+network-manager-applet
+openvpn
+networkmanager-openvpn
+wireguard-tools
+openresolv
+nftables
+iptables-nft
+ipset
+net-tools
+bridge-utils
+dnsmasq
+bind
+openssh
+openssl
+libpcap
+openbsd-netcat
+socat
+tcpdump
+iw
+wireless_tools
+wpa_supplicant
+macchanger
+mtr
+iftop
+nethogs
+vnstat
+nmap
+curl
+wget
+
+# ══════════════════════════════════════════════════════════
+# ANONIMATO / TOR / PROXY — CORE
+# ══════════════════════════════════════════════════════════
+tor
+torsocks
+privoxy
+proxychains-ng
+obfs4proxy
+dnscrypt-proxy
+redsocks
+i2pd
+
+# ══════════════════════════════════════════════════════════
+# SHELL / TERMINAL
+# ══════════════════════════════════════════════════════════
+zsh
+zsh-completions
+zsh-syntax-highlighting
+zsh-autosuggestions
+alacritty
+tmux
+screen
+neovim
+vim
+nano
+ranger
+bat
+eza
+fd
+ripgrep
+fzf
+starship
+zoxide
+jq
+yq
+moreutils
+glow
+
+# ══════════════════════════════════════════════════════════
+# X.ORG / DISPLAY
+# ══════════════════════════════════════════════════════════
+xorg-server
+xorg-xinit
+xorg-xrandr
+xorg-xdpyinfo
+xorg-xev
+xorg-xwininfo
+xorg-setxkbmap
+xorg-xset
+xorg-xprop
+xorg-xkill
+xorg-xhost
+xorg-xauth
+xorg-xsetroot
+xdotool
+xclip
+xsel
+xdg-utils
+xdg-user-dirs
+arandr
+picom
+feh
+scrot
+flameshot
+
+# ── Drivers de vídeo — universais + VMs ──────────────────
+# modesetting: driver DRM/KMS do kernel (padrão moderno, incluído no xorg-server)
+# fbdev:       driver de framebuffer — fallback em VMs sem GPU dedicada
+# vesa:        driver VESA/VGA — fallback universal para hardware legado
+# VMware/VirtualBox/QEMU: cobertos pelo driver modesetting do kernel
+xf86-video-fbdev
+xf86-video-vesa
+
+# ── OpenGL / Mesa ─────────────────────────────────────────
+mesa
+libgl
+
+# ── Input ────────────────────────────────────────────────
+libinput
+xf86-input-libinput
+xf86-input-evdev
+
+# ── Integração com VMs (SPICE / QEMU) ────────────────────
+spice-vdagent
+
+# ══════════════════════════════════════════════════════════
+# GUI LIBS — C/Xlib/Cairo
+# ══════════════════════════════════════════════════════════
+cairo
+libxrender
+libx11
+
+# ══════════════════════════════════════════════════════════
+# WINDOW MANAGER
+# ══════════════════════════════════════════════════════════
+i3-wm
+i3status
+i3lock
+i3blocks
+dmenu
+rofi
+polybar
+dunst
+xss-lock
+redshift
+lxappearance
+
+# ══════════════════════════════════════════════════════════
+# FONTES
+# ══════════════════════════════════════════════════════════
+ttf-jetbrains-mono-nerd
+ttf-hack-nerd
+ttf-liberation
+ttf-font-awesome
+ttf-roboto
+ttf-fira-code
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+
+# ══════════════════════════════════════════════════════════
+# APPS ESSENCIAIS
+# ══════════════════════════════════════════════════════════
+firefox
+thunar
+mousepad
+geany
+nm-connection-editor
+pavucontrol
+file-roller
+galculator
+mpv
+ffmpeg
+imagemagick
+
+# ══════════════════════════════════════════════════════════
+# SEGURANÇA BASE / HARDENING
+# ══════════════════════════════════════════════════════════
+apparmor
+firejail
+libseccomp
+fail2ban
+ufw
+audit
+
+# ══════════════════════════════════════════════════════════
+# DESENVOLVIMENTO — CORE
+# ══════════════════════════════════════════════════════════
+python
+python-pip
+python-pipx
+python-setuptools
+python-wheel
+python-virtualenv
+gcc
+make
+cmake
+nasm
+yasm
+perl
+ruby
+ruby-bundler
+lua
+go
+rust
+nodejs
+npm
+git
+git-lfs
+git-crypt
+
+# ══════════════════════════════════════════════════════════
+# PYTHON — LIBS ESSENCIAIS
+# ══════════════════════════════════════════════════════════
+python-requests
+python-scapy
+python-cryptography
+python-paramiko
+python-pexpect
+python-pyjwt
+python-dnspython
+python-netaddr
+python-psutil
+python-bs4
+python-lxml
+python-aiohttp
+python-httpx
+python-flask
+python-click
+python-colorama
+python-pyyaml
+python-pillow
+
+# ══════════════════════════════════════════════════════════
+# UTILITÁRIOS — SISTEMA
+# ══════════════════════════════════════════════════════════
+htop
+btop
+iotop
+ncdu
+tree
+rsync
+p7zip
+unzip
+zip
+unrar
+zstd
+pv
+bc
+lsof
+sysstat
+dmidecode
+lshw
+smartmontools
+hdparm
+inxi
+fastfetch
+tealdeer
+navi
+asciinema
+dialog
+inotify-tools
+parallel
+entr
+nfs-utils
+samba
+rclone
+sox
+v4l-utils
