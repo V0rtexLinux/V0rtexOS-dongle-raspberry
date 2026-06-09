@@ -1,45 +1,52 @@
-# [Project name]
+# V0rtexOS Dongle — Raspberry Pi Zero Firmware
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Firmware Python para o dongle V0rtexOS rodando em Raspberry Pi Zero / Zero W / Zero 2W.
+Conversão fiel do firmware ESP8266 Arduino original (`v0rtex_dongle_esp8266_firmware_1781035048859.ino`).
 
-## Run & Operate
+## Arquivos
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+```
+v0rtex_dongle.py    — firmware principal (equivale ao .ino completo)
+v0rtex_types.py     — enums, structs e constantes (equivale ao v0rtex_types.h)
+robo_eyes.py        — animação de olhos OLED (equivale à FluxGarage RoboEyes)
+requirements.txt    — dependências Python
+README.md           — wiring, instalação e tabela de equivalências
+v0rtex_dongle_esp8266_firmware_1781035048859.ino  — firmware Arduino original (referência)
+```
+
+## Executar
+
+```bash
+# Instalar dependências (uma vez)
+pip install -r requirements.txt
+
+# Executar (requer root para GPIO e hostapd)
+sudo python3 v0rtex_dongle.py
+```
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.9+, Raspberry Pi Zero / Zero W / Zero 2W
+- GPIO: `RPi.GPIO`
+- OLED SSD1306: `luma.oled` + `Pillow`
+- MPU6050: `mpu6050-raspberrypi`
+- HTTP: `requests`
+- WiFi: `nmcli` (NetworkManager) via subprocess
+- SoftAP fallback: `hostapd` + `http.server`
 
-## Where things live
+## Pinos BCM
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+| Componente | GPIO BCM |
+|---|---|
+| LED status externo | GPIO18 |
+| OLED + MPU6050 SDA | GPIO2 (I2C1) |
+| OLED + MPU6050 SCL | GPIO3 (I2C1) |
+| Touch TTP223 | GPIO12 |
 
-## Architecture decisions
+## Protocolo serial (stdin / UART)
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+`PING` · `STATUS` · `RESET` · `REVOKE` · `BLINK:<n>` · `SCAN:<sha256>` · `ADDWIFI:<ssid>|<pass>` · `DELWIFI`
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+_Populate as you build._
